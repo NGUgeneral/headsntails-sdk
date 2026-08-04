@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package headsntails.v1;
+
+option go_package = "github.com/NGUgeneral/headsntails-sdk/go/v1;v1";
+
+service FlagService {
+  rpc GetFlag (GetFlagRequest) returns (GetFlagResponse);
+  rpc GetAllFlags (GetAllFlagsRequest) returns (GetAllFlagsResponse);
+}
+
+message EvaluationContext {
+  string entity_id = 1;
+  map<string, string> attributes = 2;
+}
+
+message GetFlagRequest {
+  string flag_key = 1;
+  EvaluationContext context = 2;
+}
+
+message GetFlagResponse {
+  string flag_key = 1;
+  bool enabled = 2;
+}
+
+message GetAllFlagsRequest {
+  EvaluationContext context = 1;
+}
+
+message GetAllFlagsResponse {
+  repeated GetFlagResponse flags = 1;
+}
