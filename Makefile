@@ -1,6 +1,6 @@
-.PHONY: all proto-python proto-go clean
+.PHONY: all proto-python proto-go proto-js proto-csharp proto-java clean
 
-all: proto-python proto-go
+all: proto-python proto-go proto-js proto-csharp proto-java
 
 proto-python:
 	@$(MAKE) -C python proto
@@ -29,6 +29,23 @@ proto-js:
 proto-csharp:
 	dotnet build csharp/headsntails.sdk.csproj
 
+proto-java:
+	@python -c "import os; os.makedirs('java/v1', exist_ok=True)"
+	@python -c "import os, subprocess, sys; \
+		cmd = ['mvn', '-f', os.path.join('java', 'pom.xml'), 'compile']; \
+		sys.exit(subprocess.run(cmd, shell=(os.name == 'nt')).returncode)"
+
 clean:
 	@$(MAKE) -C python clean
-	python -c "import shutil, os; [shutil.rmtree(f) for f in ['go/v1', 'js/v1', 'js/dist', 'csharp/v1', 'csharp/bin', 'csharp/obj'] if os.path.exists(f)]"
+	python -c "import shutil, os; \
+		dirs = [ \
+			'go/v1', \
+			'js/v1', \
+			'js/dist', \
+			'csharp/v1', \
+			'csharp/bin', \
+			'csharp/obj', \
+			'java/v1', \
+			'java/target', \
+		]; \
+		[shutil.rmtree(d) for d in dirs if os.path.exists(d)]"

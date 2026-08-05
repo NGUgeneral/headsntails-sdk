@@ -17,10 +17,11 @@ env/
 .idea/
 *.swp
 
-# Build artifacts (if you generate Go stubs locally as well)
+#<--- START artifacts & dependencies --->
+# Go
 gen/
 
-# JS/TS build artifacts & dependencies
+# JS/TS
 **/node_modules/
 **/dist/
 **/__pycache__/
@@ -28,10 +29,18 @@ gen/
 .venv/
 vh/
 
-# csharp build artifacts & dependencies
+# C#
 bin/
 obj/
 *.user
+
+# JAVA
+target/
+.bin/
+*.class
+*.jar
+
+#<--- END artifacts & dependencies --->
 
 # OS metadata
 .DS_Store
