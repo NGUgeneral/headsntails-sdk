@@ -28,6 +28,11 @@ gen/
 .venv/
 vh/
 
+# csharp build artifacts & dependencies
+bin/
+obj/
+*.user
+
 # OS metadata
 .DS_Store
 .vscode/

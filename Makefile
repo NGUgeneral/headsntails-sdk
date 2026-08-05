@@ -26,6 +26,9 @@ proto-js:
 			'proto/headsntails/v1/flag.proto']; \
 		sys.exit(subprocess.run(cmd).returncode)"
 
+proto-csharp:
+	dotnet build csharp/headsntails.sdk.csproj
+
 clean:
 	@$(MAKE) -C python clean
-	python -c "import shutil, os; [shutil.rmtree(f) for f in ['go/v1', 'js/v1', 'js/dist'] if os.path.exists(f)]"
+	python -c "import shutil, os; [shutil.rmtree(f) for f in ['go/v1', 'js/v1', 'js/dist', 'csharp/v1', 'csharp/bin', 'csharp/obj'] if os.path.exists(f)]"
