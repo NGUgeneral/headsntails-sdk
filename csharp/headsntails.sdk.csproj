@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Headsntails.SDK</RootNamespace>
+    <AssemblyName>Headsntails.SDK</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.25.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.61.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.62.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf 
+      Include="..\proto\headsntails\v1\flag.proto" 
+      GrpcServices="Both" 
+      Link="v1\flag.proto" 
+      OutputDir="v1" 
+      GrpcOutputDir="v1" 
+      CompileOutputs="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="v1\*.cs" />
+    <Compile Include="v1\*.cs" />
+  </ItemGroup>
+
+</Project>
