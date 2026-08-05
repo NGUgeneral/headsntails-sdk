@@ -1,0 +1,22 @@
+{
+  "name": "@headsntails/sdk",
+  "version": "0.1.0",
+  "description": "JavaScript / TypeScript gRPC SDK for HeadsNTails",
+  "main": "dist/v1/flag.js",
+  "types": "dist/v1/flag.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.10.0",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-proto": "^1.170.0",
+    "typescript": "^5.0.0"
+  },
+  "files": [
+    "dist"
+  ]
+}

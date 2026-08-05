@@ -20,6 +20,16 @@ env/
 # Build artifacts (if you generate Go stubs locally as well)
 gen/
 
+# JS/TS build artifacts & dependencies
+**/node_modules/
+**/dist/
+**/__pycache__/
+*.pyc
+.venv/
+vh/
+
 # OS metadata
 .DS_Store
+.vscode/
+.idea/
 Thumbs.db
